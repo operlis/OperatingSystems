@@ -1,0 +1,2 @@
+ECHO is off.
+Name: Ofir Perlis, Date: Tue 11/03/2026, current time: 11:58:54.40 
