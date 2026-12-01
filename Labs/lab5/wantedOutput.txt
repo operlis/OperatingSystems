@@ -1,0 +1,25 @@
+Process 1 (bash) added.
+Process 2 (python) added.
+Process 3 (vim) added.
+Process 4 (ls) added.
+Error: PID 2 already exists.
+--- Process Table ---
+  PID: 1 | Name: bash       | State: ready        | Priority: 5
+  PID: 2 | Name: python     | State: ready        | Priority: 3
+  PID: 3 | Name: vim        | State: ready        | Priority: 2
+  PID: 4 | Name: ls         | State: ready        | Priority: 1
+Process 2 (python) -> running
+Process 4 (ls) -> terminated
+--- Process Table ---
+  PID: 1 | Name: bash       | State: ready        | Priority: 5
+  PID: 2 | Name: python     | State: running      | Priority: 3
+  PID: 3 | Name: vim        | State: ready        | Priority: 2
+  PID: 4 | Name: ls         | State: terminated   | Priority: 1
+{'pid': 1, 'name': 'bash', 'state': 'ready', 'priority': 5}
+None
+--- Process Table ---
+  PID: 1 | Name: bash       | State: ready        | Priority: 1
+  PID: 2 | Name: python     | State: running      | Priority: 3
+  PID: 3 | Name: vim        | State: ready        | Priority: 2
+  PID: 4 | Name: ls         | State: terminated   | Priority: 1
+{'pid': 1, 'name': 'bash', 'state': 'ready', 'priority': 1}
