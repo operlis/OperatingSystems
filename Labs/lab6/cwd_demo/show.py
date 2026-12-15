@@ -1,0 +1,1 @@
+print(open("msg.txt", encoding="utf-8").read(), end="")
