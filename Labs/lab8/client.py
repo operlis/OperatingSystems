@@ -9,7 +9,7 @@ class TCPClient:
         # Initialize client socket and server details
         self.server_host = server_host
         self.server_port = server_port
-        self.client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self.client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)  # TCP socket
 
     def connect(self):
         # Connect to the server
@@ -18,14 +18,15 @@ class TCPClient:
 
     def send_request(self, message):
         # Send a message to the server
-        self.client_socket.send(message.encode('utf-8'))
-        print(f"Sent request: {message}")
+        self.client_socket.send(message.encode('utf-8'))  # Send message as encoded bytes
+        print(f"Sent request to server: {message}")
 
     def receive_response(self):
         # Receive the server's response and return it
-        response = self.client_socket.recv(1024).decode('utf-8')
-        print(f"Received response: {response}")
-        return response
+        response = self.client_socket.recv(1024)  # Buffer size 1024 bytes
+        decoded_response = response.decode('utf-8')
+        print(f"Received response from server: {decoded_response}")
+        return decoded_response
 
     def close(self):
         # Close the connection
@@ -37,16 +38,18 @@ class TCPClient:
 def run_client(client_id):
     # Create a TCPClient and send a request with client_id
     client = TCPClient()
-    start_rtt = time.time()
+    start_time = time.time()
 
     client.connect()
     message = f"Client {client_id} request"
     client.send_request(message)
     client.receive_response()
+
+    end_time = time.time()
     client.close()
 
-    rtt = time.time() - start_rtt
-    print(f"Client {client_id} round-trip time: {rtt:.4f} seconds")
+    round_trip_time = end_time - start_time
+    print(f"Client {client_id} round-trip time: {round_trip_time:.4f} seconds")
 
 
 def run_multiple_clients(num_clients=5):
