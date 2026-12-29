@@ -26,10 +26,7 @@ def start_server(host='127.0.0.1', port=65432):
         print(f"Connection from {client_address} established.")
 
         # Create and start a thread for each client
-        client_thread = threading.Thread(
-            target=handle_client,
-            args=(connection_socket, client_address)
-        )
+        client_thread = threading.Thread(target=handle_client, args=(connection_socket, client_address))
         client_thread.start()
 
 
